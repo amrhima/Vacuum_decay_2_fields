@@ -530,11 +530,12 @@ exactly as before.  One data folder can hold the runs of several bounces and pot
 under its own tag; step 1 overwrites its two files there.  After an update of the code start
 new runs in a new `--data-dir`: a resumed run reuses the files of the older code.
 
-**What a run costs.**  The run of the example takes about 6 minutes on a two-core laptop
-(measured on a partly loaded machine) with `BAND_JOBS=2` and writes about 2.5 MB into the data
-folder.  Stage 1, the band, takes most of the time; set `BAND_JOBS` to the number of free
-cores.  The band needs more partial waves the larger the bubble wall radius r_w is in units of
-the inverse masses: a large bubble takes longer.
+**What a run costs.**  A full run of the example, steps 1 to 3, takes about 8 minutes on a
+two-core laptop with `BAND_JOBS=2` (step 2, down to lnD_ren, about 5 to 6 of them, step 3 about
+2.5) and writes about 6 MB into the data folder and about 2 MB of pictures.  Stage 1, the band,
+takes most of the time; set `BAND_JOBS` to the number of free cores.  The band needs more
+partial waves the larger the bubble wall radius r_w is in units of the inverse masses: a large
+bubble takes longer.
 
 ## 5. The plot codes
 
