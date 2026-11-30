@@ -1,0 +1,38 @@
+# pipeline_rk_vgeneral_phi_v2 -- dependencies.
+#
+# Install into a fresh virtual environment:
+#     python3 -m venv env
+#     source env/bin/activate
+#     python -m pip install --upgrade pip
+#     python -m pip install -r requirements.txt
+# Any interpreter with these packages works; name it with PY=<python> when
+# running run_vgeneral_phi_v2_production.sh.
+#
+# Any python >= 3.11 (matplotlib 3.11 needs it).  Tested with Python 3.13.10
+# (numpy 2.5.3, scipy 1.18.1, sympy 1.14.0, matplotlib 3.11.2,
+# cosmoTransitions 2.0.7) and with Python 3.14.7 (numpy 2.5.4, scipy 1.18.1,
+# sympy 1.14.0, matplotlib 3.11.2, cosmoTransitions 2.0.7).
+#
+# numpy >= 2.0: the pipeline integrates with np.trapezoid, which numpy 1.x
+# does not have.
+numpy>=2.0
+# scipy: the ODE and boundary-value solvers, root finders, splines,
+# quadratures, Bessel functions and the Hurwitz zeta function, among others.
+# scipy 1.13 is the first release built for numpy 2.  The driver tests
+# `import scipy.integrate`: a scipy with a broken compiled LAPACK imports as
+# `scipy` but fails there.
+scipy>=1.13
+# sympy: computation/potential_vgeneral_phi_v2.py builds the N-field
+# potential symbolically (sympy.lambdify) and is imported by every stage.
+sympy>=1.10
+# matplotlib: the pictures that the driver draws (the vacua in step 1, the
+# bounce in step 2) and every plot_* folder.  Every picture is laid out for
+# the way matplotlib 3.11 sets mathematical text (sub- and superscripts,
+# signs).
+matplotlib>=3.11
+# cosmotransitions: stage 0 takes the CT-bounce, the first guess of the
+# bounce, from its path deformation (pathDeformation.fullTunneling).
+# cosmoTransitions 2.0.7 is the first release that runs with current scipy
+# (2.0.2-2.0.6 call scipy.integrate.cumtrapz and simps, which scipy has
+# removed).
+cosmotransitions>=2.0.7
